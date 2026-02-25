@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Assistant</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, Arial;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+/* NAVBAR */
+nav{
+    background:#020617;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav a{
+    color:#94a3b8;
+    margin-left:20px;
+    text-decoration:none;
+}
+nav a:hover{color:white}
+
+/* CHAT BOX */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:90vh;
+}
+
+.chatbox{
+    width:420px;
+    height:550px;
+    background:#020617;
+    border-radius:18px;
+    box-shadow:0 0 40px rgba(0,0,0,.6);
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    padding:18px;
+    background:#0ea5e9;
+    border-radius:18px 18px 0 0;
+    font-weight:bold;
+    text-align:center;
+}
+
+#chat{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+}
+
+.user{
+    background:#0ea5e9;
+    padding:10px 14px;
+    border-radius:14px;
+    margin:8px 0;
+    width:fit-content;
+    margin-left:auto;
+}
+
+.bot{
+    background:#1e293b;
+    padding:10px 14px;
+    border-radius:14px;
+    margin:8px 0;
+    width:fit-content;
+}
+
+.inputArea{
+    display:flex;
+    border-top:1px solid #1e293b;
+}
+
+input{
+    flex:1;
+    padding:14px;
+    border:none;
+    outline:none;
+    background:#020617;
+    color:white;
+}
+
+button{
+    background:#0ea5e9;
+    border:none;
+    color:white;
+    padding:0 20px;
+    cursor:pointer;
+}
+button:hover{background:#0284c7}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div><b>My Website</b></div>
+  <div>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="ai-chat.html">AI Assistant</a>
+  </div>
+</nav>
+
+<div class="container">
+<div class="chatbox">
+
+<div class="header">🤖 AI Assistant</div>
+
+<div id="chat"></div>
+
+<div class="inputArea">
+<input id="msg" placeholder="Ask anything..." />
+<button onclick="send()">Send</button>
+</div>
+
+</div>
+</div>
+
+<script>
+async function send(){
+    const input=document.getElementById("msg");
+    const chat=document.getElementById("chat");
+
+    if(!input.value.trim()) return;
+
+    chat.innerHTML+=`<div class="user">${input.value}</div>`;
+
+    const res=await fetch("http://localhost:3000/chat",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:input.value})
+    });
+
+    const data=await res.json();
+
+    chat.innerHTML+=`<div class="bot">${data.reply}</div>`;
+    chat.scrollTop=chat.scrollHeight;
+    input.value="";
+}
+</script>
+
+</body>
+</html>
